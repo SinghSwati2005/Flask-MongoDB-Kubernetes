@@ -14,3 +14,7 @@ __pycache__/
 
 # Kubernetes
 *.swp
+minikube-linux-amd64
+*.swp
+__pycache__/
+venv/
