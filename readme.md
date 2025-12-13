@@ -375,6 +375,40 @@ kubectl get pods -w
 | Service unreachable     | Correct NodePort + Minikube IP |
 | MongoDB auth failure    | Fixed URI + credentials        |
 
+### Screenshots
+
+
+<img width="1920" height="1080" alt="Screenshot (75)" src="https://github.com/user-attachments/assets/62c3dee6-ec72-4c9e-9c46-8cf2ddd7cdc3" />
+
+<img width="1920" height="1080" alt="Screenshot (76)" src="https://github.com/user-attachments/assets/d6fa9bdf-654c-4577-81c9-ebf6376b280c" />
+
+<img width="1920" height="1080" alt="Screenshot (77)" src="https://github.com/user-attachments/assets/6f4cf47c-3aa8-418a-bbe5-182838bcaa6c" />
+
+<img width="1920" height="1080" alt="Screenshot (78)" src="https://github.com/user-attachments/assets/0a6290b3-daaa-43c9-ba17-dd538d04e0fb" />
+
+<img width="1920" height="1080" alt="Screenshot (79)" src="https://github.com/user-attachments/assets/aaf156a3-cbb6-4a5c-8f2c-248feeba8d39" />
+
+<img width="1920" height="1080" alt="Screenshot (80)" src="https://github.com/user-attachments/assets/5b4ef9e3-b6ed-44fb-a313-8c160803759b" />
+
+<img width="1920" height="1080" alt="Screenshot (81)" src="https://github.com/user-attachments/assets/664303f1-23c1-4765-b9c6-5e9adc352388" />
+
+<img width="1920" height="1080" alt="Screenshot (82)" src="https://github.com/user-attachments/assets/373b60d9-7e99-41c1-9d39-3e3cfd9474bd" />
+
+<img width="1920" height="1080" alt="Screenshot (83)" src="https://github.com/user-attachments/assets/f919cb3a-70f0-497f-bde6-bceb24f67365" />
+
+
+<img width="1920" height="1080" alt="Screenshot (84)" src="https://github.com/user-attachments/assets/ac6c12fb-221c-4aee-9dc9-b5e57e0ee68e" />
+
+<img width="1920" height="1080" alt="Screenshot 2025-12-13 031336" src="https://github.com/user-attachments/assets/af250526-160a-4e0e-9e79-57ecf0b34cee" />
+
+<img width="1428" height="724" alt="Screenshot 2025-12-13 032341" src="https://github.com/user-attachments/assets/164194c7-3084-43db-b24e-9cdb2ff43f1f" />
+
+
+
+
+
+
+
 ---
 
 
