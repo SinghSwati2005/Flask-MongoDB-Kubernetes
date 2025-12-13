@@ -17,6 +17,27 @@ The project was implemented and debugged incrementally, facing and resolving mul
 
 ---
 
+## Repository Structure
+
+```
+flask-mongodb-app/
+│
+├── app.py                     # Flask application
+├── requirements.txt           # Python dependencies
+├── Dockerfile                 # Flask Docker image definition
+│
+├── k8s/
+│   ├── mongo-pv.yaml           # Persistent Volume
+│   ├── mongo-pvc.yaml          # Persistent Volume Claim
+│   ├── mongo-statefulset.yaml  # MongoDB StatefulSet with auth
+│   ├── mongo-service.yaml      # Internal MongoDB service
+│   ├── flask-deployment.yaml   # Flask deployment (2 replicas)
+│   ├── flask-service.yaml      # NodePort service
+│   ├── flask-hpa.yaml          # Horizontal Pod Autoscaler
+│
+└── README.md
+```
+
 ## 1. Dockerfile for the Flask Application
 
 ### Dockerfile Used
@@ -154,6 +175,17 @@ env:
   value: admin123
 ```
 
+MongoDB authentication is enabled using environment variables
+`MONGO_INITDB_ROOT_USERNAME` and `MONGO_INITDB_ROOT_PASSWORD`.
+
+These credentials initialize MongoDB with a secured root user on first startup.
+The Flask application connects using the same credentials via the
+`MONGO_URI` environment variable, ensuring authenticated access.
+
+This prevents unauthenticated database access and aligns with
+production-grade security practices.
+
+
 ### Authentication Benefits
 
 * Prevents unauthorized database access
@@ -211,7 +243,21 @@ type: NodePort
 averageUtilization: 70
 minReplicas: 2
 maxReplicas: 5
+
+
+
 ```
+
+Initially, the HPA showed `cpu: <unknown>` because Kubernetes
+could not retrieve CPU metrics.
+
+This was resolved by enabling the metrics-server addon:
+
+minikube addons enable metrics-server
+
+Once enabled, HPA successfully retrieved CPU usage and autoscaling
+worked as expected.
+
 
 ### Why CPU-based Autoscaling?
 
@@ -404,6 +450,33 @@ kubectl get pods -w
 <img width="1428" height="724" alt="Screenshot 2025-12-13 032341" src="https://github.com/user-attachments/assets/164194c7-3084-43db-b24e-9cdb2ff43f1f" />
 
 
+## Screenshots Included
+
+- HPA scaling up when CPU load exceeds 70%
+- Flask pods increasing from 2 to 3 replicas
+- Successful MongoDB data insertion and retrieval
+- Metrics-server enabled and functioning
+
+These screenshots validate autoscaling behavior,
+persistent storage, and service accessibility.
+
+## How to Verify the Deployment
+
+1. Check pods:
+   kubectl get pods
+
+2. Verify MongoDB is running:
+   kubectl get statefulsets
+
+3. Verify Flask service:
+   kubectl get svc flask-service
+
+4. Access the application:
+   curl http://<minikube-ip>:<node-port>/
+
+5. Test database insertion:
+   curl -X POST -H "Content-Type: application/json" \
+   -d '{"name":"TestUser"}' http://<minikube-ip>:<node-port>/data
 
 
 
