@@ -461,7 +461,7 @@ These screenshots validate autoscaling behavior,
 persistent storage, and service accessibility.
 
 ## How to Verify the Deployment
-
+```
 1. Check pods:
    kubectl get pods
 
@@ -478,7 +478,7 @@ persistent storage, and service accessibility.
    curl -X POST -H "Content-Type: application/json" \
    -d '{"name":"TestUser"}' http://<minikube-ip>:<node-port>/data
 
-
+```
 
 
 
